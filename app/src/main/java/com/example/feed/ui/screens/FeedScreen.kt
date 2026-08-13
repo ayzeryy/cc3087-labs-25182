@@ -8,9 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.feed.data.articulos
-import com.example.feed.model.Articulo
-import com.example.feed.ui.components.ArticuloItem
+import com.example.feed.data.articles
+import com.example.feed.model.Article
+import com.example.feed.ui.components.ArticleItem
 import com.example.feed.ui.components.BarraSuperior
 import com.example.feed.ui.components.FilaPestanas
 import com.example.feed.ui.components.Separador
@@ -18,10 +18,9 @@ import com.example.feed.ui.theme.FeedTheme
 
 @Composable
 fun FeedScreen(
-    listaArticulos: List<Articulo>,
+    articleList: List<Article>,
     modifier: Modifier = Modifier
 ) {
-
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -42,11 +41,9 @@ fun FeedScreen(
             modifier = Modifier.padding(vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-
-            listaArticulos.forEach { articulo ->
-
-                ArticuloItem(
-                    articulo = articulo
+            articleList.forEach { article ->
+                ArticleItem(
+                    article = article
                 )
             }
         }
@@ -58,7 +55,8 @@ fun FeedScreen(
 fun FeedScreenPreview() {
     FeedTheme {
         FeedScreen(
-            listaArticulos = articulos
+            articleList = articles
         )
     }
 }
+

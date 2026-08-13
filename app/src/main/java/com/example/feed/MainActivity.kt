@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.feed.data.articulos
+import com.example.feed.data.articles
 import com.example.feed.ui.screens.FeedScreen
 import com.example.feed.ui.theme.FeedTheme
 
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
                 ) { innerPadding ->
 
                     FeedScreen(
-                        listaArticulos = articulos,
+                        articleList = articles,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

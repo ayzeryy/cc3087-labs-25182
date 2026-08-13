@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -20,11 +19,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.feed.model.Articulo
+import com.example.feed.model.Article
 
 @Composable
-fun ArticuloItem(
-    articulo: Articulo,
+fun ArticleItem(
+    article: Article,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -32,12 +31,11 @@ fun ArticuloItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
 
-        // Columna que ocupa el espacio disponible
         Column(
             modifier = Modifier.weight(1f)
         ) {
 
-            // ROW 1: avatar + autor
+            // Author row
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -50,7 +48,7 @@ fun ArticuloItem(
                 )
 
                 Text(
-                    text = articulo.autor,
+                    text = article.author,
                     fontSize = 12.sp,
                     color = Color(0xFF444444)
                 )
@@ -59,7 +57,7 @@ fun ArticuloItem(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = articulo.titulo,
+                text = article.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF242424)
@@ -68,19 +66,19 @@ fun ArticuloItem(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = articulo.extracto,
+                text = article.excerpt,
                 fontSize = 14.sp,
                 color = Color(0xFF666666)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // ROW 2: metadata
+            // Metadata row
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${articulo.minutosLectura} min de lectura",
+                    text = "${article.readingMinutes} min de lectura",
                     fontSize = 12.sp,
                     color = Color(0xFF777777)
                 )
@@ -92,7 +90,7 @@ fun ArticuloItem(
                 )
 
                 Text(
-                    text = articulo.fecha,
+                    text = article.date,
                     fontSize = 12.sp,
                     color = Color(0xFF777777)
                 )
@@ -101,7 +99,6 @@ fun ArticuloItem(
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        // Miniatura
         Box(
             modifier = Modifier
                 .size(80.dp)
