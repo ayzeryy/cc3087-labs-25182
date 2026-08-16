@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -31,6 +32,7 @@ fun FeedScreen(
     articleList: List<Article>,
     modifier: Modifier = Modifier
 ) {
+    var applauseCount = 0
     var selectedTab by rememberSaveable {
         mutableStateOf("Para ti")
     }
@@ -134,6 +136,21 @@ fun FeedScreen(
                     "$resultCount resultados"
                 }
             )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TextButton(
+                onClick = {
+                    applauseCount++
+                }
+            ) {
+                Text(
+                    text = "Aplaudir · $applauseCount"
+                )
+            }
         }
 
         Separador()
