@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -21,17 +25,32 @@ fun FeedScreen(
     articleList: List<Article>,
     modifier: Modifier = Modifier
 ) {
+    var selectedTab by rememberSaveable {
+        mutableStateOf("Para ti")
+    }
+
+    val filteredArticles = articleList.filter { article ->
+        when (selectedTab) {
+            "Siguiendo" -> article.isAuthorFollowed
+            "Destacados" -> article.isFeatured
+            else -> true
+        }
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp)
     ) {
-
         BarraSuperior(
             nombrePublicacion = "Código Diario"
         )
 
         FilaPestanas(
+            selectedTab = selectedTab,
+            onTabSelected = { newTab ->
+                selectedTab = newTab
+            },
             modifier = Modifier.padding(vertical = 16.dp)
         )
 
@@ -41,7 +60,7 @@ fun FeedScreen(
             modifier = Modifier.padding(vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            articleList.forEach { article ->
+            filteredArticles.forEach { article ->
                 ArticleItem(
                     article = article
                 )

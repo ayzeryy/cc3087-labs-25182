@@ -30,12 +30,9 @@ fun ArticleItem(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         Column(
             modifier = Modifier.weight(1f)
         ) {
-
-            // Author row
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -73,7 +70,6 @@ fun ArticleItem(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Metadata row
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
