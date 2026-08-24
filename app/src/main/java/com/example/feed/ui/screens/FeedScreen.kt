@@ -6,16 +6,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,6 +35,7 @@ fun FeedScreen(
     var applauseCount by rememberSaveable {
         mutableStateOf(0)
     }
+
     var selectedTab by rememberSaveable {
         mutableStateOf("Para ti")
     }
@@ -48,8 +48,7 @@ fun FeedScreen(
         mutableStateOf(false)
     }
 
-    val filteredArticles = articleList.filter { article ->
-
+    val visibleArticles = articleList.filter { article ->
         val matchesTab = when (selectedTab) {
             "Siguiendo" -> article.isAuthorFollowed
             "Destacados" -> article.isFeatured
@@ -67,28 +66,63 @@ fun FeedScreen(
                     )
 
         val matchesShortReads =
-            !showShortReadsOnly || article.readingMinutes <= 5
+            !showShortReadsOnly ||
+                    article.readingMinutes <= 5
 
-        matchesTab && matchesSearch && matchesShortReads
+        matchesTab &&
+                matchesSearch &&
+                matchesShortReads
     }
 
-    val resultCount = filteredArticles.size
+    FeedContent(
+        visibleArticles = visibleArticles,
+        searchQuery = searchQuery,
+        onSearchQueryChange = {
+            searchQuery = it
+        },
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = {
+            showShortReadsOnly = it
+        },
+        selectedTab = selectedTab,
+        onTabSelected = {
+            selectedTab = it
+        },
+        applauseCount = applauseCount,
+        onApplaud = {
+            applauseCount++
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun FeedContent(
+    visibleArticles: List<Article>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showShortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val resultCount = visibleArticles.size
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp)
     ) {
-
         BarraSuperior(
             nombrePublicacion = "Código Diario"
         )
 
         FilaPestanas(
             selectedTab = selectedTab,
-            onTabSelected = { newTab ->
-                selectedTab = newTab
-            },
+            onTabSelected = onTabSelected,
             modifier = Modifier.padding(vertical = 16.dp)
         )
 
@@ -96,9 +130,7 @@ fun FeedScreen(
 
         OutlinedTextField(
             value = searchQuery,
-            onValueChange = { newText ->
-                searchQuery = newText
-            },
+            onValueChange = onSearchQueryChange,
             label = {
                 Text("Buscar por título o autor")
             },
@@ -115,15 +147,12 @@ fun FeedScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Switch(
                     checked = showShortReadsOnly,
-                    onCheckedChange = { isChecked ->
-                        showShortReadsOnly = isChecked
-                    }
+                    onCheckedChange = onShortReadsOnlyChange
                 )
 
                 Text(
@@ -146,9 +175,7 @@ fun FeedScreen(
             horizontalArrangement = Arrangement.End
         ) {
             TextButton(
-                onClick = {
-                    applauseCount++
-                }
+                onClick = onApplaud
             ) {
                 Text(
                     text = "Aplaudir · $applauseCount"
@@ -158,15 +185,13 @@ fun FeedScreen(
 
         Separador()
 
-        if (filteredArticles.isEmpty()) {
-
+        if (visibleArticles.isEmpty()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 40.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-
                 Text(
                     text = "No se encontraron artículos"
                 )
@@ -176,15 +201,12 @@ fun FeedScreen(
                     modifier = Modifier.padding(top = 8.dp)
                 )
             }
-
         } else {
-
             Column(
                 modifier = Modifier.padding(vertical = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
-
-                filteredArticles.forEach { article ->
+                visibleArticles.forEach { article ->
                     ArticleItem(
                         article = article
                     )
@@ -194,13 +216,44 @@ fun FeedScreen(
     }
 }
 
-@Preview(showBackground = true)
+@Preview(
+    showBackground = true,
+    name = "Feed con resultados"
+)
 @Composable
-fun FeedScreenPreview() {
+fun FeedContentWithResultsPreview() {
     FeedTheme {
-        FeedScreen(
-            articleList = articles
+        FeedContent(
+            visibleArticles = articles,
+            searchQuery = "app",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = "Para ti",
+            onTabSelected = {},
+            applauseCount = 3,
+            onApplaud = {}
         )
     }
 }
 
+@Preview(
+    showBackground = true,
+    name = "Feed sin resultados"
+)
+@Composable
+fun FeedContentEmptyPreview() {
+    FeedTheme {
+        FeedContent(
+            visibleArticles = emptyList(),
+            searchQuery = "sin coincidencia",
+            onSearchQueryChange = {},
+            showShortReadsOnly = true,
+            onShortReadsOnlyChange = {},
+            selectedTab = "Destacados",
+            onTabSelected = {},
+            applauseCount = 3,
+            onApplaud = {}
+        )
+    }
+}
